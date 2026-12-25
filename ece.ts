@@ -18,7 +18,7 @@ export async function encrypt(
 
   const iterable = data instanceof RecordIterable
     ? data
-    : new WithPaddingRecordIterable(
+    : new PaddedRecordIterable(
       data as ArrayBuffer,
       crypto.header.rs,
     );
@@ -67,9 +67,9 @@ export interface RecordIterable {
 export abstract class RecordIterable implements RecordIterable {}
 
 /**
- * WithPaddingRecordIterable is a fixed padding RecordIterable.
+ * PaddedRecordIterable is a fixed padded RecordIterable.
  */
-export class WithPaddingRecordIterable extends RecordIterable {
+export class PaddedRecordIterable extends RecordIterable {
   public readonly length: number;
   private readonly data: ArrayBuffer;
 
