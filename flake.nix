@@ -13,7 +13,7 @@
       {
         devShells = {
           default = pkgs.mkShell {
-            buildInputs = with pkgs; [ deno nodejs_18 moreutils ];
+            buildInputs = with pkgs; [ deno nodejs ];
           };
         };
       }
