@@ -100,10 +100,12 @@ export class WithPaddingRecordIterable extends RecordIterable {
     // -1 for the padding delimiter
     this.ds = this.rs - 1 - extraPadding;
 
-    // Number of record
-    this.length = Math.ceil(data.byteLength / this.ds);
-    const lastRecordSize = data.byteLength - this.length * this.ds;
-    if (lastRecordSize <= extraPadding && this.length > 1) this.length--;
+    // Number of record. The last one has no extra padding and exists even if
+    // there is no data.
+    this.length = Math.max(
+      1,
+      Math.ceil((data.byteLength - extraPadding) / this.ds),
+    );
 
     this.data = data;
   }
@@ -118,7 +120,7 @@ export class WithPaddingRecordIterable extends RecordIterable {
         ..._args: [] | [undefined]
       ): IteratorResult<PlainTextRecord, PlainTextRecord> => {
         if (done) return { done, value: record };
-        done = cursor + this.rs >= this.data.byteLength;
+        done = cursor + this.rs > this.data.byteLength;
 
         const recordData = this.data.slice(
           cursor,
